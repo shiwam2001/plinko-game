@@ -1,65 +1,133 @@
-import Image from "next/image";
+// app/page.tsx
+'use client';
+import React, { useState } from 'react';
+import { PlinkoGame } from './components/plinkoGame';
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<'game' | 'verify'>('game');
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-blue-700">
+      {/* Header */}
+      <header className="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div className="max-w-6xl mx-auto px-4 py-4">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-700">
+                🎯 Plinko Lab
+              </h1>
+              <p className="text-gray-600/80 text-sm">
+                Provably Fair Gaming
+              </p>
+            </div>
+            
+            <nav className="flex gap-4">
+              <button
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  activeTab === 'game' 
+                    ? 'bg-white text-purple-600' 
+                    : 'text-gray-600 hover:bg-white/20'
+                }`}
+                onClick={() => setActiveTab('game')}
+              >
+                🎮 Play Game
+              </button>
+              <button
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  activeTab === 'verify' 
+                    ? 'bg-white text-purple-600' 
+                    : 'text-gray-600 hover:bg-white/20'
+                }`}
+                onClick={() => setActiveTab('verify')}
+              >
+                🔍 Verify
+              </button>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        {/* Hero Section */}
+        <section className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-white mb-4">
+            Experience True Fairness
+          </h2>
+          <p className="text-xl text-white/80 max-w-2xl mx-auto">
+            Every drop is 100% verifiable with our provably fair system. 
+            No hidden algorithms, complete transparency.
+          </p>
+        </section>
+
+        {/* Game/Verify Content */}
+        <div className="bg-white rounded-2xl shadow-2xl p-6">
+          {activeTab === 'game' ? (
+            <div>
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-gray-800 mb-2">
+                  Plinko Game
+                </h3>
+                <p className="text-gray-600">
+                  Choose your bet, set your seed, and watch the ball drop!
+                </p>
+              </div>
+              <PlinkoGame />
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                Round Verifier
+              </h3>
+              <p className="text-gray-600 mb-6">
+                Verify any previous game round to ensure fairness
+              </p>
+              <a 
+                href="/verify"
+                className="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                Open Verifier Tool
+              </a>
+            </div>
+          )}
+        </div>
+
+        {/* Features */}
+        <section className="grid md:grid-cols-3 gap-6 mt-12">
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 text-gray-600">
+            <div className="text-2xl mb-3">🔒</div>
+            <h4 className="font-bold mb-2">Provably Fair</h4>
+            <p className="text-gray-600/80 text-sm">
+              Every result can be independently verified
+            </p>
+          </div>
+          
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 text-gray-600">
+            <div className="text-2xl mb-3">⚡</div>
+            <h4 className="font-bold mb-2">Instant Play</h4>
+            <p className="text-gray-600/80 text-sm">
+              No signup required, start playing instantly
+            </p>
+          </div>
+          
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 text-gray-600">
+            <div className="text-2xl mb-3">🎯</div>
+            <h4 className="font-bold mb-2">13 Bins</h4>
+            <p className="text-gray-600/80 text-sm">
+              Multiple payout options with up to 16x multiplier
+            </p>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-white/20 mt-12">
+        <div className="max-w-6xl mx-auto px-4 py-6 text-center">
+          <p className="text-gray-600/60">
+            © 2024 Plinko Lab - Demonstration purposes only
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </footer>
     </div>
   );
 }
